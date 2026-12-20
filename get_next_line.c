@@ -48,7 +48,6 @@ static void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
 		if (!*str)
 			return ;
 		*str_size += new_line_pos + 1;
-		*str = magic_strjoin(*str, "\0", *str_size, 1);
 		return ;
 	}
 	// cas 2 : Il n'y a pas de '\n'
@@ -58,34 +57,44 @@ static void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
 	*str_size += buffer->len;
 }
 
+static int	read_loop(t_buffer *buffer, int fd, char **str, ssize_t *str_size)
+{
+	ssize_t	new_line_pos;
+
+	while (1)
+	{
+		buffer->len = smart_read(fd, buffer);
+		if (buffer->len < 0)
+		{
+			buffer->len = 0;
+			return (-1);
+		}
+		if (buffer->len == 0)
+			break ;
+		new_line_pos = find_nl(buffer->data, buffer->len);
+		check_nl(new_line_pos, buffer, str, str_size);
+		if (*str == NULL)
+			return (-1);
+		if (new_line_pos < buffer->len)
+			break ;
+	}
+	return (0);
+}
+
 char	*get_next_line(int fd)
 {
 	static t_buffer	buffer;
 	char			*str;
 	ssize_t			str_size;
-	ssize_t			new_line_pos;
 
 	if (fd < 0)
 		return (NULL);
 	str = NULL;
 	str_size = 0;
-	while (1)
+	if (read_loop(&buffer, fd, &str, &str_size) < 0)
 	{
-		buffer.len = smart_read(fd, &buffer);
-		if (buffer.len < 0)
-		{
-			buffer.len = 0;
-			free(str);
-			return (NULL);
-		}
-		if (buffer.len == 0)
-			break ;
-		new_line_pos = find_nl(buffer.data, buffer.len);
-		check_nl(new_line_pos, &buffer, &str, &str_size);
-		if (str == NULL)
-			return (NULL);
-		if (new_line_pos < buffer.len)
-			break ;
+		free(str);
+		return (NULL);
 	}
 	if (str_size > 0)
 		return (magic_strjoin(str, "\0", str_size, 1));
