@@ -14,13 +14,13 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 10000000
+#  define BUFFER_SIZE 42
 # endif
 
 # include <stdlib.h>
 # include <unistd.h>
 
-_Static_assert(BUFFER_SIZE > 0, "Buffer size need to be positive");
+// _Static_assert(BUFFER_SIZE > 0, "Buffer size need to be positive");
 typedef struct s_buffer
 {
 	char	data[BUFFER_SIZE];

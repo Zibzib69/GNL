@@ -20,6 +20,8 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 
 	d = (unsigned char *)dest;
 	s = (const unsigned char *)src;
+	if (n == 0 || dest == src)
+		return (dest);
 	if (d > s)
 	{
 		while (n--)
@@ -43,7 +45,7 @@ char	*magic_strjoin(char *str1, char *str2, ssize_t str1_len,
 {
 	char	*str;
 
-	str = malloc(sizeof(char) * (str1_len + str2_len) + 1);
+	str = malloc(sizeof(char) * (str1_len + str2_len));
 	if (!str)
 	{
 		free(str1);

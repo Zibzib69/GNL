@@ -11,15 +11,14 @@
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <stdio.h>
-#include <sys/types.h>
+#include <unistd.h>
 
 static size_t	find_nl(const char *s, ssize_t read_bytes)
 {
 	ssize_t	i;
 
-	i = 1;
-	while (s[i] != '\n' && i < read_bytes)
+	i = 0;
+	while (i < read_bytes && s[i] != '\n')
 		i++;
 	return (i);
 }
@@ -40,22 +39,22 @@ static ssize_t	smart_read(int fd, t_buffer *buffer)
 	return (buffer->len - nl_pos);
 }
 
-void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
+static void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
 		ssize_t *str_size)
 {
-if (new_line_pos != buffer->len) // cas 1 : on a trouve un '\n'
+	if (new_line_pos != buffer->len) // cas 1 : on a trouve un '\n'
 	{
-		*str = magic_strjoin(*str, buffer->data, *str_size, new_line_pos);
+		*str = magic_strjoin(*str, buffer->data, *str_size, new_line_pos + 1);
 		if (!*str)
 			return ;
-		*str_size += new_line_pos;
+		*str_size += new_line_pos + 1;
 		*str = magic_strjoin(*str, "\0", *str_size, 1);
 		return ;
 	}
 	// cas 2 : Il n'y a pas de '\n'
 	*str = magic_strjoin(*str, buffer->data, *str_size, buffer->len);
 	if (!*str)
-		return;
+		return ;
 	*str_size += buffer->len;
 }
 
@@ -66,6 +65,8 @@ char	*get_next_line(int fd)
 	ssize_t			str_size;
 	ssize_t			new_line_pos;
 
+	if (fd < 0)
+		return (NULL);
 	str = NULL;
 	str_size = 0;
 	while (1)
@@ -73,6 +74,7 @@ char	*get_next_line(int fd)
 		buffer.len = smart_read(fd, &buffer);
 		if (buffer.len < 0)
 		{
+			buffer.len = 0;
 			free(str);
 			return (NULL);
 		}
@@ -82,28 +84,10 @@ char	*get_next_line(int fd)
 		check_nl(new_line_pos, &buffer, &str, &str_size);
 		if (str == NULL)
 			return (NULL);
+		if (new_line_pos < buffer.len)
+			break ;
 	}
 	if (str_size > 0)
 		return (magic_strjoin(str, "\0", str_size, 1));
 	return (NULL);
-}
-
-#include <fcntl.h>
-#include <stdio.h>
-
-int	main(void)
-{
-	int		fd;
-	char	*str;
-
-	fd = open("test.txt", O_RDONLY);
-	str = get_next_line(fd);
-	if (!str)
-		printf("NULL");
-	while (str)
-	{
-		printf("%s\n", str);
-		free(str);
-		str = get_next_line(fd);
-	}
 }
