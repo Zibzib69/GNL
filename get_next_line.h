@@ -6,7 +6,7 @@
 /*   By: sqadwimi <sqadwimi@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 22:38:56 by sqadwimi          #+#    #+#             */
-/*   Updated: 2026/12/16 18:02:22 by sqadwimi         ###   ########.fr       */
+/*   Updated: 2026/12/21 00:25:55 by sqadwimi         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-// _Static_assert(BUFFER_SIZE > 0, "Buffer size need to be positive");
+_Static_assert(BUFFER_SIZE > 0, "Buffer size need to be positive");
 typedef struct s_buffer
 {
 	char	data[BUFFER_SIZE];

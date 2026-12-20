@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   test.c                                             :+:      :+:    :+:   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sqadwimi <sqadwimi@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 22:38:43 by sqadwimi          #+#    #+#             */
-/*   Updated: 2026/12/16 18:35:37 by sqadwimi         ###   ########.fr       */
+/*   Updated: 2026/12/21 00:25:52 by sqadwimi         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static ssize_t	smart_read(int fd, t_buffer *buffer)
 	if (buffer->len == 0)
 		return (read(fd, buffer->data, BUFFER_SIZE));
 	nl_pos = find_nl(buffer->data, buffer->len);
-	if (nl_pos == buffer->len) // no \n
+	if (nl_pos == buffer->len)
 		return (read(fd, buffer->data, BUFFER_SIZE));
 	nl_pos += 1;
 	ft_memmove(buffer->data, buffer->data + nl_pos, buffer->len - nl_pos);
@@ -42,7 +42,7 @@ static ssize_t	smart_read(int fd, t_buffer *buffer)
 static void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
 		ssize_t *str_size)
 {
-	if (new_line_pos != buffer->len) // cas 1 : on a trouve un '\n'
+	if (new_line_pos != buffer->len)
 	{
 		*str = magic_strjoin(*str, buffer->data, *str_size, new_line_pos + 1);
 		if (!*str)
@@ -50,7 +50,6 @@ static void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
 		*str_size += new_line_pos + 1;
 		return ;
 	}
-	// cas 2 : Il n'y a pas de '\n'
 	*str = magic_strjoin(*str, buffer->data, *str_size, buffer->len);
 	if (!*str)
 		return ;
