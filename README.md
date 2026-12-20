@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 *This project has been created as part of the 42 curriculum by sqadwimi.*
 
 # Description
@@ -38,3 +39,6 @@ Remplacez `main.c` par le nom de votre fichier de test.
 # Algorithme
 
 La fonction lit les données par blocs de taille `BUFFER_SIZE` jusqu'à trouver un retour à la ligne ou atteindre la fin du fichier. Une variable `static` conserve les données déjà lues qui n'ont pas encore été renvoyées. La fonction extrait la première ligne, la retourne, puis garde le reste pour l'appel suivant.
+=======
+# GNL
+>>>>>>> github/main
