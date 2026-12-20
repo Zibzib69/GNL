@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-*This project has been created as part of the 42 curriculum by sqadwimi.*
+*This project has been created as part of the 42 curriculum by me*
 
 # Description
 
