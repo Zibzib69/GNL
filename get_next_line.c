@@ -39,7 +39,7 @@ static ssize_t	smart_read(int fd, t_buffer *buffer)
 	return (buffer->len - nl_pos);
 }
 
-static void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
+static void	add_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
 		ssize_t *str_size)
 {
 	if (new_line_pos != buffer->len)
@@ -71,7 +71,7 @@ static int	read_loop(t_buffer *buffer, int fd, char **str, ssize_t *str_size)
 		if (buffer->len == 0)
 			break ;
 		new_line_pos = find_nl(buffer->data, buffer->len);
-		check_nl(new_line_pos, buffer, str, str_size);
+		add_nl(new_line_pos, buffer, str, str_size);
 		if (*str == NULL)
 			return (0);
 		if (new_line_pos < buffer->len)
