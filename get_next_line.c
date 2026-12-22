@@ -6,7 +6,7 @@
 /*   By: sqadwimi <sqadwimi@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 22:38:43 by sqadwimi          #+#    #+#             */
-/*   Updated: 2026/12/21 00:25:52 by sqadwimi         ###   ########lyon.fr   */
+/*   Updated: 2026/12/22 02:55:46 by sqadwimi         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,8 @@ static ssize_t	smart_read(int fd, t_buffer *buffer)
 {
 	ssize_t	nl_pos;
 
-	if (buffer->len == 0)
-		return (read(fd, buffer->data, BUFFER_SIZE));
 	nl_pos = find_nl(buffer->data, buffer->len);
-	if (nl_pos == buffer->len)
+	if (buffer->len == 0 || nl_pos == buffer->len)
 		return (read(fd, buffer->data, BUFFER_SIZE));
 	nl_pos += 1;
 	ft_memmove(buffer->data, buffer->data + nl_pos, buffer->len - nl_pos);
@@ -39,7 +37,7 @@ static ssize_t	smart_read(int fd, t_buffer *buffer)
 	return (buffer->len - nl_pos);
 }
 
-static void	check_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
+static void	add_nl(ssize_t new_line_pos, t_buffer *buffer, char **str,
 		ssize_t *str_size)
 {
 	if (new_line_pos != buffer->len)
@@ -66,18 +64,18 @@ static int	read_loop(t_buffer *buffer, int fd, char **str, ssize_t *str_size)
 		if (buffer->len < 0)
 		{
 			buffer->len = 0;
-			return (-1);
+			return (0);
 		}
 		if (buffer->len == 0)
 			break ;
 		new_line_pos = find_nl(buffer->data, buffer->len);
-		check_nl(new_line_pos, buffer, str, str_size);
+		add_nl(new_line_pos, buffer, str, str_size);
 		if (*str == NULL)
-			return (-1);
+			return (0);
 		if (new_line_pos < buffer->len)
 			break ;
 	}
-	return (0);
+	return (1);
 }
 
 char	*get_next_line(int fd)
@@ -90,12 +88,12 @@ char	*get_next_line(int fd)
 		return (NULL);
 	str = NULL;
 	str_size = 0;
-	if (read_loop(&buffer, fd, &str, &str_size) < 0)
+	if (read_loop(&buffer, fd, &str, &str_size) == 0)
 	{
 		free(str);
 		return (NULL);
 	}
 	if (str_size > 0)
-		return (magic_strjoin(str, "\0", str_size, 1));
+		return (magic_strjoin(str, "", str_size, 1));
 	return (NULL);
 }

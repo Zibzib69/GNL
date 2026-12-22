@@ -1,43 +1,33 @@
-*This project has been created as part of the 42 curriculum by me*
+*This project has been created as part of the 42 curriculum by sqadwimi.*
 
 # Description
 
-**Get Next Line** est un projet en C qui consiste à créer une fonction capable de lire un fichier ou une entrée standard ligne par ligne.
-
-À chaque appel, `get_next_line()` renvoie la prochaine ligne lue. Le caractère `\n` est inclus lorsqu'il est présent. La fonction renvoie `NULL` lorsqu'il n'y a plus rien à lire ou qu'une erreur se produit.
-
-Ce projet permet notamment de comprendre l'utilisation des variables `static`, des descripteurs de fichiers et de l'allocation dynamique de mémoire.
+Get Next Line est un projet de 42 qui consiste à créer une fonction capable de lire un fichier ligne par ligne.
+La fonction `get_next_line()` retourne une ligne à chaque appel, jusqu'à la fin du fichier.
+Le projet utilise un buffer pour lire les données progressivement. Une variable `static` permet de conserver les caractères restants entre deux appels.
+L'algorithme recherche le caractère `\n`, ajoute les caractères lus à la ligne et recommence jusqu'à trouver une ligne complète ou atteindre la fin du fichier.
 
 # Instructions
 
-Pour compiler les fichiers du projet :
+**Compilation sans BUFFER_SIZE :**
 
 ```bash
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -c get_next_line.c get_next_line_utils.c
+cc -Wall -Wextra -Werror get_next_line.c get_next_line_utils.c main.c
 ```
 
-La valeur de `BUFFER_SIZE` peut être modifiée pour tester différentes tailles de lecture. Le projet doit également pouvoir être compilé sans définir cette macro, en utilisant la valeur par défaut prévue dans le code.
-
-Pour tester la fonction, compilez les fichiers du projet avec votre propre fichier contenant `main()` :
+**Compilation avec BUFFER_SIZE :**
 
 ```bash
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c -o gnl
-./gnl
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main.c
 ```
 
-Remplacez `main.c` par le nom de votre fichier de test.
+`main.c` est utilisé uniquement pour les tests.
 
 # Resources
 
-- Documentation de `read()` : https://man7.org/linux/man-pages/man2/read.2.html
-- Documentation de `malloc()` et `free()` : https://man7.org/linux/man-pages/man3/malloc.3.html
-- Échanges et apprentissage entre étudiants (peer-to-peer learning).
-- Documentation et tutoriels en ligne pour approfondir le C, les descripteurs de fichiers, les variables statiques et la gestion de la mémoire.
-- L'IA a été utilisée comme aide à l'apprentissage pour clarifier certaines notions et mieux comprendre le fonctionnement du projet. Elle ne remplace pas le raisonnement personnel ni la compréhension du code.
+- `man read` : documentation de la fonction read().
+- `man malloc` : documentation de malloc().
+- `man free` : documentation de free().
+- Documentation du langage C.
 
-# Algorithme
-
-La fonction lit les données par blocs de taille `BUFFER_SIZE` jusqu'à trouver un retour à la ligne ou atteindre la fin du fichier. Une variable `static` conserve les données déjà lues qui n'ont pas encore été renvoyées. La fonction extrait la première ligne, la retourne, puis garde le reste pour l'appel suivant.
-=======
-# GNL
->>>>>>> github/main
+L'IA a été utilisée pour comprendre certaines notions du langage C, notamment les variables static, les buffers et la gestion de la mémoire, ainsi que pour obtenir de l'aide dans la recherche et la correction d'erreurs.
