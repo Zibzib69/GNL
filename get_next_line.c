@@ -66,18 +66,18 @@ static int	read_loop(t_buffer *buffer, int fd, char **str, ssize_t *str_size)
 		if (buffer->len < 0)
 		{
 			buffer->len = 0;
-			return (-1);
+			return (0);
 		}
 		if (buffer->len == 0)
 			break ;
 		new_line_pos = find_nl(buffer->data, buffer->len);
 		check_nl(new_line_pos, buffer, str, str_size);
 		if (*str == NULL)
-			return (-1);
+			return (0);
 		if (new_line_pos < buffer->len)
 			break ;
 	}
-	return (0);
+	return (1);
 }
 
 char	*get_next_line(int fd)
@@ -90,7 +90,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	str = NULL;
 	str_size = 0;
-	if (read_loop(&buffer, fd, &str, &str_size) < 0)
+	if (read_loop(&buffer, fd, &str, &str_size) == 0)
 	{
 		free(str);
 		return (NULL);
