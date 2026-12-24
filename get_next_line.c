@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <unistd.h>
 
 static size_t	find_nl(const char *s, ssize_t read_bytes)
 {
